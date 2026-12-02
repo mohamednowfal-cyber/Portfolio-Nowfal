@@ -28,12 +28,12 @@ Vite
 
 🔗 Live Demo:
 
-👉 View Portfolio:nowfiii-portfolio.vercel.app
+👉 View Portfolio: https://nowfiii-portfolio.vercel.app
 
 📬 Contact Me:
 
 Email:muhmednowfal@gmail.com
 
-LinkedIn:https://www.linkedin.com/in/mohamed-nowfal-m-0941b1378
+LinkedIn: https://www.linkedin.com/in/mohamed-nowfal-m-0941b1378
 
-GitHub:https://github.com/mohamednowfal-cyber
+GitHub: https://github.com/mohamednowfal-cyber
