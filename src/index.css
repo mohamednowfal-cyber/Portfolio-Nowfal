@@ -86,38 +86,69 @@ hr:before {
 	display: none;
 }
 
-.scroll-bar {
-	--p: 0%;
+/* Top Border Scroll Progress Bar */
+.top-scroll-progress-container {
 	position: fixed;
-	width: 7px;
-	height: 7px;
-	right: 0;
 	top: 0;
-	background: rgb(var(--scroll-bar));
-	border-radius: 50%;
+	left: 0;
+	width: 100%;
+	height: 3.5px;
+	background: rgba(31, 195, 255, 0.08);
+	z-index: 10000;
+	pointer-events: none;
+	transition: opacity 0.25s ease;
 }
 
-/*  TODO Remove before class if scroll tail is not needed */
-.scroll-bar::before {
-	content: '';
+.top-scroll-progress-bar {
+	height: 100%;
+	background: linear-gradient(
+		90deg,
+		#0052d4 0%,
+		#4364f7 25%,
+		#1fc3ff 65%,
+		#00f2fe 90%,
+		#ffffff 100%
+	);
+	box-shadow:
+		0 0 10px rgba(31, 195, 255, 0.9),
+		0 0 20px rgba(31, 195, 255, 0.5),
+		0 1px 3px rgba(0, 0, 0, 0.4);
+	border-radius: 0 4px 4px 0;
+	transition: width 0.1s cubic-bezier(0.1, 0.9, 0.2, 1);
+	position: relative;
+	will-change: width;
+}
+
+.top-scroll-progress-glow {
 	position: absolute;
-	bottom: 50%;
-	left: 50%;
-	transform: translate(-50%, 0%);
-	width: 7px;
-	height: var(--p);
-	background: linear-gradient(0deg, rgb(var(--scroll-bar)), transparent);
+	right: 0;
+	top: 50%;
+	transform: translate(50%, -50%);
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #ffffff;
+	box-shadow:
+		0 0 6px #ffffff,
+		0 0 14px #1fc3ff,
+		0 0 22px #00f2fe;
+	animation: pulseGlow 1.4s ease-in-out infinite alternate;
 }
 
-.heading {
-	color: hsl(196, 100%, 56%);
-	text-decoration: underline;
-	margin-bottom: 0.9rem;
-}
-
-@media screen and (max-width: 700px) {
-	.scroll-bar {
-		display: none;
+@keyframes pulseGlow {
+	0% {
+		box-shadow:
+			0 0 5px #ffffff,
+			0 0 10px #1fc3ff,
+			0 0 16px #1fc3ff;
+		transform: translate(50%, -50%) scale(0.9);
+	}
+	100% {
+		box-shadow:
+			0 0 8px #ffffff,
+			0 0 18px #1fc3ff,
+			0 0 28px #00f2fe;
+		transform: translate(50%, -50%) scale(1.2);
 	}
 }
 

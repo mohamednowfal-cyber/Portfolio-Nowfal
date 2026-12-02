@@ -4,7 +4,6 @@ import {
 	SiFirebase,
 	SiFlutter,
 	SiFramer,
-	SiMongodb,
 	SiMui,
 	SiMysql,
 	SiRadixui,
@@ -104,11 +103,6 @@ const techs = [
 				title: 'MySQL',
 				icon: <SiMysql color='rgb(0, 117, 143)' />,
 				color: 'rgba(0, 117, 143, 0.6)',
-			},
-			{
-				title: 'MongoDB',
-				icon: <SiMongodb color='rgb(71, 162, 72)' />,
-				color: 'rgba(71, 162, 72, 0.6)',
 			},
 			{
 				title: 'Firebase',

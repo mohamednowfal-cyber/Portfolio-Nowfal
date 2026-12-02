@@ -1,27 +1,40 @@
 import { useEffect, useState } from 'react';
 
 export const ScrollBar = () => {
-	const [divHeight, setDivHeight] = useState<number>(0);
+	const [scrollProgress, setScrollProgress] = useState<number>(0);
 
 	useEffect(() => {
 		const handleScroll = () => {
 			const scrollTop = window.scrollY;
 			const docHeight =
 				document.documentElement.scrollHeight - window.innerHeight;
+			if (docHeight <= 0) {
+				setScrollProgress(0);
+				return;
+			}
 			const scrollPercent = (scrollTop / docHeight) * 100;
-			setDivHeight(Math.min(scrollPercent, 98));
+			setScrollProgress(Math.min(Math.max(scrollPercent, 0), 100));
 		};
 
-		window.addEventListener('scroll', handleScroll);
+		window.addEventListener('scroll', handleScroll, { passive: true });
+		handleScroll();
 
 		return () => {
 			window.removeEventListener('scroll', handleScroll);
-		}; // Cleanup on unmount
+		};
 	}, []);
+
 	return (
 		<div
-			className='scroll-bar'
-			style={{ top: `${divHeight}%`, '--p': `${divHeight * 100}%` }}
-		></div>
+			className='top-scroll-progress-container'
+			style={{ opacity: scrollProgress > 0 ? 1 : 0 }}
+		>
+			<div
+				className='top-scroll-progress-bar'
+				style={{ width: `${scrollProgress}%` }}
+			>
+				{scrollProgress > 0 && <div className='top-scroll-progress-glow'></div>}
+			</div>
+		</div>
 	);
 };
